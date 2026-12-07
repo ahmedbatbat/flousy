@@ -1,0 +1,20 @@
+{
+ "name": "فلوسي ووقتي",
+ "short_name": "فلوسي",
+ "description": "تسجيل الفلوس والوقت لكل مشروع",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f4f5f7",
+ "theme_color": "#0f766e",
+ "icons": [
+  {
+   "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27112%27%20fill%3D%27%230f766e%27%2F%3E%3Ccircle%20cx%3D%27256%27%20cy%3D%27256%27%20r%3D%27120%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%2740%27%2F%3E%3Cpath%20d%3D%27M256%20186v76l54%2040%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%2740%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
