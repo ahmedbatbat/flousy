@@ -115,8 +115,9 @@
   .tabbar button{font:inherit;font-size:11px;font-weight:800;border:0;background:transparent;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;cursor:pointer}
   .tabbar button svg{width:22px;height:22px}
   .tabbar button.on{color:var(--teal)}
-  .fab{position:fixed;bottom:calc(26px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);z-index:40;width:58px;height:58px;border-radius:19px;border:0;background:linear-gradient(140deg,var(--teal),var(--teal-d));color:#04211d;font-size:30px;font-weight:400;display:grid;place-items:center;box-shadow:0 12px 30px rgba(45,212,191,.35);cursor:pointer}
-  .fab:active{transform:translateX(50%) scale(.94)}
+  .fab{position:fixed;bottom:calc(94px + env(safe-area-inset-bottom));inset-inline-start:calc(50% - 260px + 18px);z-index:40;width:54px;height:54px;border-radius:18px;border:0;background:linear-gradient(140deg,var(--teal),var(--teal-d));color:#04211d;font-size:28px;font-weight:400;display:grid;place-items:center;box-shadow:0 12px 30px rgba(45,212,191,.38);cursor:pointer}
+  .fab:active{transform:scale(.94)}
+  @media (max-width:540px){.fab{inset-inline-start:18px}}
   .sheet-wrap{position:fixed;inset:0;z-index:60;display:none}
   .sheet-wrap.on{display:block}
   .sheet-bg{position:absolute;inset:0;background:rgba(3,6,10,.72);backdrop-filter:blur(3px)}
@@ -208,7 +209,7 @@
       <button class="b" data-add="time"><span>⏱</span>وقت</button>
     </div>
 
-    <div class="sec"><b>من الشات</b><small id="feedWhen">—</small></div>
+    <div class="sec"><b>من الشات</b><small id="feedWhen">—</small><button class="chip" id="refreshFeed" style="font-size:11px;padding:6px 10px;margin:0">تحديث</button></div>
     <div class="list" id="feedList"></div>
 
     <div class="sec"><b>آخر الحركات</b><small>اسحب تحت للتحديث</small></div>
@@ -475,7 +476,7 @@ function renderFeed(){
     var el=document.createElement('div');el.className='item'+(done?' done':'');
     var chk=document.createElement('div');chk.className='chk'+(done?' on':'');chk.textContent='✓';
     chk.onclick=function(){state.tasksDone[t.id]=!state.tasksDone[t.id];save();renderFeed();};
-    var av=document.createElement('div');av.className='av';av.textContent=t.project?areaIc(''):'💬';
+    var av=document.createElement('div');av.className='av';av.textContent=t.project?areaIc(t.project):'💬';
     var tx=document.createElement('div');tx.className='tx';
     var b=document.createElement('b');b.textContent=t.title;
     var sm=document.createElement('small');sm.textContent=t.note||(t.due?('مستحق '+t.due):'من الشات');
@@ -763,6 +764,7 @@ $('wasteSw').addEventListener('click',function(){ ui.waste=!ui.waste; renderShee
 $('saveBtn').addEventListener('click', saveEntry);
 $('noteIn').addEventListener('keydown',function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); saveEntry(); } });
 $('editBalBtn').addEventListener('click', openBal);
+$('refreshFeed').addEventListener('click', function(){ loadFeed(true); });
 $('balSave').addEventListener('click',function(){
   state.cash=Number($('inCash').value||0);
   state.card=Number($('inCard').value||0);
