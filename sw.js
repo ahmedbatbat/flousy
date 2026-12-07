@@ -1,4 +1,4 @@
-var CACHE='flousy-v3';
+var CACHE='flousy-v4';
 var ASSETS=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS);}).then(function(){return self.skipWaiting();}));
@@ -15,7 +15,7 @@ self.addEventListener('fetch',function(e){
     caches.match(req).then(function(hit){
       if(hit) return hit;
       return fetch(req).then(function(res){
-        if(res && res.status===200 && res.type==='basic'){
+        if(res && res.status===200 && (res.type==='basic'||res.type==='cors'||res.type==='opaque')){
           var copy=res.clone();
           caches.open(CACHE).then(function(c){c.put(req,copy);});
         }
